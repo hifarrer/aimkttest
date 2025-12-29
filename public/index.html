@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartList AI - Intelligent Marketplace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-content">
+      <a href="/" class="logo">
+        <span class="logo-icon">🛍️</span>
+        <span class="logo-text">SmartList<span class="logo-ai">AI</span></span>
+      </a>
+      <nav class="nav">
+        <a href="#" class="nav-link active">Browse</a>
+        <a href="#upload-section" class="nav-link">Sell</a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn-icon" title="Search">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.35-4.35"></path>
+          </svg>
+        </button>
+        <button class="btn-icon" title="Cart">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="cart-badge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Upload Section -->
+    <section id="upload-section" class="upload-section">
+      <div class="container">
+        <div class="upload-hero">
+          <div class="upload-hero-content">
+            <h1>List Your Product in Seconds</h1>
+            <p>Drop your product photos and let AI create the perfect listing automatically</p>
+          </div>
+          
+          <div id="dropzone" class="dropzone">
+            <div class="dropzone-content">
+              <div class="dropzone-icon">
+                <svg width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                  <path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"></path>
+                  <path d="m12 12-4 4m4-4 4 4m-4-4v9"></path>
+                </svg>
+              </div>
+              <h3>Drop your product images here</h3>
+              <p>or click to browse</p>
+              <span class="dropzone-hint">Supports JPG, PNG, WebP • Max 10MB per image</span>
+            </div>
+            <input type="file" id="file-input" accept="image/*" multiple hidden>
+          </div>
+
+          <!-- Preview Area -->
+          <div id="preview-area" class="preview-area hidden">
+            <div class="preview-header">
+              <h3>Selected Images</h3>
+              <button id="clear-preview" class="btn-text">Clear All</button>
+            </div>
+            <div id="preview-grid" class="preview-grid"></div>
+            <button id="analyze-btn" class="btn-primary btn-large">
+              <span class="btn-content">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                </svg>
+                Analyze with AI & Create Listing
+              </span>
+            </button>
+          </div>
+
+          <!-- Loading State -->
+          <div id="loading-state" class="loading-state hidden">
+            <div class="loading-spinner"></div>
+            <h3>AI is analyzing your product...</h3>
+            <p>Identifying features, estimating price, and crafting description</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Marketplace Grid -->
+    <section class="marketplace-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Marketplace Listings</h2>
+          <div class="filter-tabs">
+            <button class="filter-tab active" data-filter="all">All Items</button>
+            <button class="filter-tab" data-filter="Electronics">Electronics</button>
+            <button class="filter-tab" data-filter="Fashion">Fashion</button>
+            <button class="filter-tab" data-filter="Home & Garden">Home</button>
+            <button class="filter-tab" data-filter="Other">Other</button>
+          </div>
+        </div>
+        
+        <div id="listings-grid" class="listings-grid">
+          <!-- Empty State -->
+          <div id="empty-state" class="empty-state">
+            <div class="empty-icon">📦</div>
+            <h3>No listings yet</h3>
+            <p>Upload your first product to get started!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Listing Detail Modal -->
+  <div id="listing-modal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <button class="modal-close">&times;</button>
+      <div class="modal-body">
+        <div class="modal-gallery">
+          <div class="gallery-main">
+            <img id="modal-main-image" src="" alt="Product">
+          </div>
+          <div id="modal-thumbnails" class="gallery-thumbnails"></div>
+        </div>
+        <div class="modal-details">
+          <div class="modal-category-badge" id="modal-category"></div>
+          <h2 id="modal-title"></h2>
+          <div class="modal-price" id="modal-price"></div>
+          <div class="modal-condition">
+            <span>Condition:</span>
+            <span id="modal-condition-value"></span>
+          </div>
+          <div class="modal-meta">
+            <span id="modal-views">0 views</span>
+            <span>•</span>
+            <span id="modal-watchers">0 watchers</span>
+          </div>
+          <div class="modal-highlights" id="modal-highlights"></div>
+          <p class="modal-description" id="modal-description"></p>
+          <div class="modal-tags" id="modal-tags"></div>
+          <div class="modal-actions">
+            <button class="btn-primary btn-large">Add to Cart</button>
+            <button class="btn-secondary">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+              </svg>
+              Watch
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden">
+    <span id="toast-message"></span>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <p>SmartList AI - Powered by OpenAI GPT-4 Vision • Demo MVP</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
